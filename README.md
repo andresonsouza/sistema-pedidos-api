@@ -1,101 +1,94 @@
-# Sistema de Pedidos API 🚀
+# Sistema de Pedidos API (`sistema-pedidos-api`)
 
-Repositório criado para armazenar o código e acompanhar a evolução do projeto desenvolvido durante o curso **"Spring Boot, Hibernate, REST, Ionic, JWT, S3, MySQL, MongoDB"**, ministrado pelo professor **Nelio Alves** na Udemy.
+API RESTful de um sistema completo de pedidos (e-commerce) desenvolvida em **Java 21** com **Spring Boot 4.2.1**, baseada no curso *Spring Boot, Hibernate, REST, Ionic, JWT, S3, MySQL, MongoDB* do professor **Nelio Alves** na Udemy.
 
-> **Nota:** No curso, o projeto base é chamado de `cursomc`, e nesta implementação pessoal o repositório está estruturado como `sistema-pedidos-api` (pacote base `com.sistemapedidos.api`).
-
----
-
-## 📋 Sobre o Projeto
-
-Trata-se de uma aplicação **Full Stack** completa de um sistema de pedidos (e-commerce), abrangendo desde o design UML até o deploy na nuvem.
-
-### Principais Funcionalidades
-
-* 🔐 Autenticação e autorização de usuários com tokens **JWT**
-* 👤 Cadastro de usuários e tela de perfil com envio de foto (câmera ou galeria)
-* 🛒 Fluxo completo de navegação e carrinho de compras
-* 📦 Fluxo de fechamento de pedido com envio de e-mail de confirmação
-* 🖼️ Armazenamento de imagens em nuvem com **Amazon S3**
+Este repositório tem como objetivo armazenar a implementação do back-end **modernizada** para as versões mais recentes do ecossistema Java e Spring Boot, mantendo a arquitetura em camadas, modelagem UML e regras de negócio propostas no curso.
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
+## 🛠️ Tecnologias e Versões Utilizadas
 
-### Back-end
+| Tecnologia | Versão neste projeto | Versão original do curso |
+| :--- | :--- | :--- |
+| **Java** | `21` | `8` |
+| **Spring Boot** | `4.2.1` | `2.0.x` / `1.5.x` |
+| **Spring Web** | `spring-boot-starter-webmvc` | `spring-boot-starter-web` |
+| **Gerenciador de Dependências** | Maven (`mvnw`) | Maven (`mvnw`) |
+| **IDE** | IntelliJ IDEA | Eclipse / STS |
 
-* **Java** & **Spring Boot** (2.0.x / 1.5.x)
-* **JPA / Hibernate** (mapeamento objeto-relacional)
-* **Spring Data** (acesso a dados)
-* **MySQL** (banco de dados relacional)
-* **MongoDB** (projeto bônus NoSQL)
-* **Spring Security** & **JWT** (autenticação e autorização)
-* **JavaMail / SMTP do Google** (envio de e-mails)
-* **Amazon S3** (armazenamento de imagens)
-* **Maven** (gerenciamento de dependências)
-* **Heroku** (implantação na nuvem)
-
-### Front-end (Aplicativo)
-
-* **Ionic 3** & **Angular 5**
-* Arquitetura MVC, Reactive Forms, Interceptors e Local Storage
-* Recursos nativos: câmera, galeria, paginação (infinite scroll), loading e refresher
-* Build para Android / publicação na Google Play Store
+*(As demais dependências — JPA/Hibernate, Validation, Security/JWT, MySQL, H2, etc. — serão adicionadas e atualizadas conforme o avanço das aulas.)*
 
 ---
 
-## 📂 Estrutura de Pacotes (Back-end)
+## 🔄 Adaptações em relação ao curso original
 
-O código-fonte da API está organizado em camadas dentro de `src/main/java/com/sistemapedidos/api`:
+Por utilizar **Java 21** e **Spring Boot 4.2.1**, algumas adaptações naturais são aplicadas ao longo do desenvolvimento:
 
-* `resources` — Controladores REST (endpoints da API)
-* `domain` — Modelos de domínio e entidades JPA *(criado ao longo do curso)*
-* `repositories` — Camada de acesso a dados com Spring Data *(criado ao longo do curso)*
-* `services` — Regras de negócio e casos de uso *(criado ao longo do curso)*
-* `dto` — Objetos de transferência de dados *(criado ao longo do curso)*
-* `security` / `config` — Configurações de segurança, JWT, S3 e perfis *(criado ao longo do curso)*
+* **Pacotes `jakarta.*`:** Substituição de importações legadas `javax.*` (como `javax.persistence` e `javax.validation`) por `jakarta.*`.
+* **Starters atualizados:** Uso do `spring-boot-starter-webmvc` e `spring-boot-starter-webmvc-test` no `pom.xml`.
+* **Configuração de Segurança (quando aplicável):** Uso de `SecurityFilterChain` no lugar da classe depreciada/removida `WebSecurityConfigurerAdapter`.
 
 ---
 
-## 🚀 Como Executar o Projeto Localmente
+## 📂 Estrutura de Pacotes
+
+```text
+src/main/java/com/sistemapedidos/api
+├── resources/           # Controladores REST (endpoints da API)
+└── SistemaPedidosApiApplication.java
+```
+
+---
+
+## 🚀 Funcionalidades Previstas (Escopo do Curso)
+
+* \[ \] Modelo de domínio e mapeamento objeto-relacional com JPA/Hibernate
+* \[ \] Endpoints REST com serialização JSON e tratamento de exceções
+* \[ \] Validação de dados e operações CRUD (Categorias, Produtos, Clientes, Pedidos)
+* \[ \] Autenticação e autorização com tokens JWT
+* \[ \] Envio de e-mails com SMTP
+* \[ \] Armazenamento de imagens com Amazon S3
+* \[ \] Implantação em nuvem
+
+---
+
+## 💻 Como executar o projeto localmente
 
 ### Pré-requisitos
 
-* **Java JDK** (8 ou superior)
-* **Maven** (ou utilizar o wrapper `./mvnw` já incluso no projeto)
-* IDE de sua preferência (IntelliJ IDEA, Eclipse/STS ou VS Code)
+* **Java JDK 21** instalado
+* **Maven** (ou utilizar o wrapper `./mvnw` incluso no projeto)
 
 ### Passos
 
 1. Clone o repositório:
 
    ```bash
-   git clone https://github.com/SEU-USUARIO/sistema-pedidos-api.git
+   git clone https://github.com/andresonsouza/sistema-pedidos-api.git
    ```
+
 2. Acesse a pasta do projeto:
 
    ```bash
    cd sistema-pedidos-api
    ```
-3. Execute a aplicação via Maven:
 
-   ```bash
-   ./mvnw spring-boot:run
-   ```
+3. Execute a aplicação com o Maven Wrapper:
 
-   *(No Windows, você pode usar `mvnw.cmd spring-boot:run`)*
+   * **Linux / macOS / Git Bash:**
 
----
+     ```bash
+     ./mvnw spring-boot:run
+     ```
+   * **Windows (CMD / PowerShell):**
 
-## 📚 Referência do Curso
-
-* **Curso:** Spring Boot, Hibernate, REST, Ionic, JWT, S3, MySQL, MongoDB
-* **Instrutor:** [Nelio Alves](https://www.udemy.com/course/spring-boot-ionic/)
-* **Repositório de referência do instrutor:** `acenelio/cursomc`
-* **Metodologia:** Cada commit neste repositório acompanha o progresso feito em cada aula do curso.
+     ```cmd
+     mvnw.cmd spring-boot:run
+     ```
 
 ---
 
-## 👤 Autor
+## 📚 Referência
 
-Feito com dedicação durante os estudos de desenvolvimento Full Stack com Java e Spring Boot.
+* **Curso:** [Spring Boot, Hibernate, REST, Ionic, JWT, S3, MySQL, MongoDB](https://www.udemy.com/course/spring-boot-ionic/) — Prof. Nelio Alves (Udemy)
+* **Repositório original de referência:** [acenelio/cursomc](https://github.com/acenelio/cursomc)
