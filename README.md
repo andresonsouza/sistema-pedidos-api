@@ -30,16 +30,6 @@ Por utilizar **Java 21** e **Spring Boot 4.2.1**, algumas adaptações naturais 
 
 ---
 
-## 📂 Estrutura de Pacotes
-
-```text
-src/main/java/com/sistemapedidos/api
-├── resources/           # Controladores REST (endpoints da API)
-└── SistemaPedidosApiApplication.java
-```
-
----
-
 ## 🚀 Funcionalidades Previstas (Escopo do Curso)
 
 * \[ \] Modelo de domínio e mapeamento objeto-relacional com JPA/Hibernate
