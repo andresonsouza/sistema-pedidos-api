@@ -56,8 +56,8 @@ public class SistemaPedidosApiApplication implements CommandLineRunner {
         Estado est1 = new Estado(null, "Amazonas");
         Estado est2 = new Estado(null, "Pernambuco");
 
-        Cidade cid1 = new Cidade(null, "Manaus", est2);
-        Cidade cid2 = new Cidade(null, "Paudalho", est1);
+        Cidade cid1 = new Cidade(null, "Manaus", est1);
+        Cidade cid2 = new Cidade(null, "Paudalho", est2);
         Cidade cid3 = new Cidade(null, "Carpina", est2);
 
         est1.getCidades().addAll(Arrays.asList(cid1));
